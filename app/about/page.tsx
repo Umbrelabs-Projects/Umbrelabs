@@ -57,7 +57,7 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={80}>
                 <h1 className="text-display text-on-surface mt-6" style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)" }}>
-                  A small studio that{" "}
+                  A studio that{" "}
                   <span className="serif-italic text-gold">ships</span>.
                 </h1>
               </Reveal>
@@ -65,9 +65,9 @@ export default function AboutPage() {
             <div className="lg:col-span-4">
               <Reveal delay={160}>
                 <p className="text-body-lg text-on-surface-variant leading-relaxed">
-                  Umbrelabs is four people in Ghana who design and build software. We
-                  work for clients like Hostella and Procobiz, and we run our own
-                  product, UmbyHomes, so we know what it takes to keep one live.
+                  Umbrelabs is a technology company in Ghana that designs and builds
+                  software. We work with clients like Hostella and Procobiz, and we run
+                  our own product, UmbyHomes, so we know what it takes to keep one live.
                 </p>
               </Reveal>
             </div>

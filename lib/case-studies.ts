@@ -215,14 +215,14 @@ export const caseStudies: CaseStudy[] = [
         caption: "Public-facing entry point and brand presence",
       },
       {
-        src: "/projects/hostella/admin_dashboard.png",
-        alt: "Hostella: admin dashboard",
-        caption: "Admin dashboard: occupancy, allocations, and fee overview",
+        src: "/projects/hostella/hostella_gallery.png",
+        alt: "Hostella: photo gallery of rooms and facilities",
+        caption: "Gallery: rooms and facilities students can browse before booking",
       },
       {
-        src: "/projects/hostella/student_booking.png",
-        alt: "Hostella: student booking flow",
-        caption: "Student booking flow: browse, select, and confirm",
+        src: "/projects/hostella/hostella_about.png",
+        alt: "Hostella: about page",
+        caption: "About: the hostel's story, mission and vision",
       },
       {
         src: "/projects/hostella/mobile_view.png",
