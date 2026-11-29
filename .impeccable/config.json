@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T20:03:35.142Z",
+        "reason": "Existing Umbrelabs brand body font; user instructed not to change the site's colors, feel or core design"
+      }
+    ]
+  }
+}

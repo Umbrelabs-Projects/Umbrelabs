@@ -28,6 +28,19 @@ const projects: Project[] = [
   {
     id: "01",
     category: "Technical Engineering",
+    title: "UmbyHomes",
+    desc: "Our own product: hostel management software for student hostels and guesthouses. Bed map, MoMo and card payments, and a booking website for every hostel, in one simple app.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Paystack", "MTN MoMo"],
+    result: "Live product",
+    from: "#14161c",
+    to: "#3a2f12",
+    wide: true,
+    image: "/projects/umbyhomes.png",
+    slug: "umbyhomes",
+  },
+  {
+    id: "02",
+    category: "Technical Engineering",
     title: "Hostella",
     desc: "A hostel management system, allowing students to book rooms, pay hostel fees, and view their bookings.",
     tech: ["Express.js", "Tawk.to", "Next.js", "Node.js", "PostgreSQL", "Tailwind CSS", "TypeScript", "Paystack"],
@@ -39,7 +52,7 @@ const projects: Project[] = [
     slug: "hostella",
   },
   {
-    id: "02",
+    id: "03",
     category: "Process Optimisation",
     title: "Procobiz",
     desc: "A modern corporate website for a procurement and supply company, built with a focus on clear service and capability presentation, professional brand positioning and credibility, responsive, performance-optimized UI, and Scalable architecture for future content and growth",
@@ -51,7 +64,7 @@ const projects: Project[] = [
     slug: "procobiz",
   },
   {
-    id: "03",
+    id: "04",
     category: "Creative Design",
     title: "Aether UI System",
     desc: "A high-fidelity design language for a decentralised cloud computing interface.",
@@ -61,7 +74,7 @@ const projects: Project[] = [
     to: "#5b3a78",
   },
   {
-    id: "04",
+    id: "05",
     category: "Technical Engineering",
     title: "Sentinel OS",
     desc: "A custom operating layer for industrial automation hardware, focused on secure real-time monitoring.",
@@ -71,7 +84,7 @@ const projects: Project[] = [
     to: "#3a2f12",
   },
   {
-    id: "05",
+    id: "06",
     category: "Technical Engineering",
     title: "Secured Support Mesh",
     desc: "A multi-tiered, zero-trust technical support infrastructure for global software operations.",
