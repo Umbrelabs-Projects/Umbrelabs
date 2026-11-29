@@ -3,14 +3,14 @@ import type { ReactNode } from "react"
 import { absoluteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Client Stories",
+  title: "Our Work",
   description:
-    "Selected work from Umbrelabs — high-performance technical solutions and creative architectures delivered for global industry leaders across engineering, design, and operations.",
+    "Work from Umbrelabs: UmbyHomes, our own hostel management product, plus Hostella and Procobiz, built for clients.",
   alternates: { canonical: "/portfolio" },
   openGraph: {
-    title: "Client Stories · Umbrelabs",
+    title: "Our Work · Umbrelabs",
     description:
-      "Engineering the next frontier — a selection of Umbrelabs work across technical engineering, design, and process optimisation.",
+      "UmbyHomes, Hostella and Procobiz: products, platforms and websites by Umbrelabs.",
     url: absoluteUrl("/portfolio"),
   },
 }

@@ -52,16 +52,6 @@ export default function CaseStudyView({ study, prev, next }: Props) {
       <main className="grow">
         {/* ─────────────── Hero ─────────────── */}
         <section className="relative px-5 sm:px-8 pt-36 pb-12 md:pt-44 border-b border-outline-variant/60">
-          <div
-            className="ambient-orb"
-            style={{
-              width: "560px",
-              height: "560px",
-              top: "-160px",
-              right: "-100px",
-              background: `radial-gradient(circle, ${study.accentTo}33, transparent 70%)`,
-            }}
-          />
           <div className="relative max-w-[1240px] mx-auto">
             <Reveal>
               <Link
@@ -69,7 +59,7 @@ export default function CaseStudyView({ study, prev, next }: Props) {
                 className="inline-flex items-center gap-2 text-sm text-on-surface-variant hover:text-gold transition-colors mb-8"
               >
                 <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-                All client stories
+                All our work
               </Link>
             </Reveal>
 
@@ -276,35 +266,24 @@ export default function CaseStudyView({ study, prev, next }: Props) {
 
             <Reveal>
               <div className="relative overflow-hidden rounded-[1.75rem] bg-inverse-surface text-inverse-on-surface px-8 py-16 md:px-14 md:py-20 text-center">
-                <div
-                  className="ambient-orb"
-                  style={{
-                    width: "480px",
-                    height: "480px",
-                    bottom: "-240px",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    background: "radial-gradient(circle, rgba(255,191,0,0.2), transparent 70%)",
-                  }}
-                />
                 <div className="relative">
                   <h2 className="text-h1">Have a project in mind?</h2>
                   <p className="text-body-lg opacity-80 max-w-xl mx-auto mt-5">
-                    We bring the same rigour to every engagement — from discovery through launch and beyond.
+                    Tell us what you need built. We reply within one business day.
                   </p>
                   <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-medium hover:brightness-105 transition-all press-scale"
+                      className="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-medium hover:brightness-105 transition press-scale"
                     >
                       Start a conversation
                       <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
                     </Link>
                     <Link
                       href="/portfolio"
-                      className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium border border-inverse-on-surface/25 hover:bg-inverse-on-surface/10 transition-all press-scale"
+                      className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium border border-inverse-on-surface/25 hover:bg-inverse-on-surface/10 transition press-scale"
                     >
-                      More client stories
+                      More of our work
                     </Link>
                   </div>
                 </div>
