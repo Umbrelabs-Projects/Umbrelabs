@@ -59,8 +59,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-body-lg text-on-surface-variant max-w-sm leading-relaxed">
-              A multi-disciplinary technology studio engineering resilient systems and
-              considered design for ambitious organisations.
+              A technology studio in Ghana. We design and build software and websites,
+              and run UmbyHomes, our own product.
             </p>
             <div className="mt-8 flex items-center gap-3">
               <span className="relative flex h-2 w-2">
@@ -78,7 +78,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-gold hover:border-gold/50 hover:bg-on-surface/5 transition-all press-scale"
+                  className="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-gold hover:border-gold/50 hover:bg-on-surface/5 transition press-scale"
                 >
                   {s.icon}
                 </a>
@@ -100,17 +100,18 @@ export default function Footer() {
             <div>
               <h4 className="text-label-caps uppercase text-on-surface-variant mb-5">Capabilities</h4>
               <nav className="flex flex-col gap-3">
-                <Link href="/services" className="text-on-surface hover:text-gold transition-colors w-fit">Technology</Link>
-                <Link href="/services" className="text-on-surface hover:text-gold transition-colors w-fit">Design</Link>
-                <Link href="/services" className="text-on-surface hover:text-gold transition-colors w-fit">Data & AI</Link>
-                <Link href="/services" className="text-on-surface hover:text-gold transition-colors w-fit">Consulting</Link>
+                <Link href="/services#technology" className="text-on-surface hover:text-gold transition-colors w-fit">Technology</Link>
+                <Link href="/services#design" className="text-on-surface hover:text-gold transition-colors w-fit">Design</Link>
+                <Link href="/services#data" className="text-on-surface hover:text-gold transition-colors w-fit">Data & AI</Link>
+                <Link href="/services#consulting" className="text-on-surface hover:text-gold transition-colors w-fit">Consulting</Link>
               </nav>
             </div>
             <div>
               <h4 className="text-label-caps uppercase text-on-surface-variant mb-5">Connect</h4>
               <nav className="flex flex-col gap-3">
               <a href="mailto:contact@umbrelabs.com" className="text-on-surface hover:text-gold transition-colors w-fit break-all">contact@umbrelabs.com</a>
-                <a href="tel:+233554317351" className="text-on-surface hover:text-gold transition-colors w-fit">055 431 7351/024 436 1636 </a>
+                <a href="tel:+233554317351" className="text-on-surface hover:text-gold transition-colors w-fit whitespace-nowrap">055 431 7351</a>
+                <a href="tel:+233244361636" className="text-on-surface hover:text-gold transition-colors w-fit whitespace-nowrap">024 436 1636</a>
                 <span className="text-on-surface-variant">Ghana · Africa</span>
               </nav>
             </div>
@@ -120,10 +121,6 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-outline-variant/60 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-on-surface-variant">© 2026 Umbrelabs. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link href="#" className="text-sm text-on-surface-variant hover:text-on-surface transition-colors">Privacy</Link>
-            <Link href="#" className="text-sm text-on-surface-variant hover:text-on-surface transition-colors">Terms</Link>
-          </div>
         </div>
       </div>
     </footer>

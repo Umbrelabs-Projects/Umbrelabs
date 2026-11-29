@@ -179,7 +179,7 @@ export default function WaveFlow({ items, accent = "var(--m3-primary)", ariaLabe
                 />
 
                 {/* Floating icon */}
-                <g className={reduced ? undefined : "cv-float"} style={{ animationDelay: `${i * 0.6}s` }}>
+                <g>
                   <circle cx={node.x} cy={node.cy} r={r + 8} fill={color} opacity={0.08} />
                   <circle cx={node.x} cy={node.cy} r={r} fill="var(--m3-surface)" stroke={color} strokeWidth={1.5} />
                   <foreignObject x={node.x - 26} y={node.cy - 26} width={52} height={52}>
@@ -253,8 +253,8 @@ export default function WaveFlow({ items, accent = "var(--m3-primary)", ariaLabe
                 <div className="relative shrink-0">
                   <span className="absolute inset-0 rounded-full" style={{ boxShadow: `0 0 0 8px ${color}14` }} />
                   <div
-                    className={`relative w-[70px] h-[70px] rounded-full bg-surface flex items-center justify-center ${reduced ? "" : "cv-float"}`}
-                    style={{ border: `2px solid ${color}`, animationDelay: `${i * 0.6}s` }}
+                    className="relative w-[70px] h-[70px] rounded-full bg-surface flex items-center justify-center"
+                    style={{ border: `2px solid ${color}` }}
                   >
                     <span className="material-symbols-outlined" style={{ fontSize: 30, color, fontVariationSettings: "'wght' 300" }}>
                       {v.icon}

@@ -9,37 +9,29 @@ interface RevealProps {
   as?: ElementType
 }
 
+/** Content on the first screen enters once on load; anything below it shows without a scroll fade. */
 export default function Reveal({ children, className = "", delay = 0, as: Tag = "div" }: RevealProps) {
   const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [state, setState] = useState<"hidden" | "enter" | "static">("hidden")
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true)
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      setState("static")
       return
     }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+    const frame = requestAnimationFrame(() => setState("enter"))
+    return () => cancelAnimationFrame(frame)
   }, [])
+
+  const cls = state === "hidden" ? "" : state === "enter" ? "is-visible" : "is-visible reveal-static"
 
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`reveal ${cls} ${className}`}
+      style={delay && state === "enter" ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
     </Tag>

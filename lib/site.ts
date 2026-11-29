@@ -6,10 +6,10 @@
 export const siteConfig = {
   name: "Umbrelabs",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://umbrelabs.com").replace(/\/$/, ""),
-  title: "Umbrelabs — Engineering the Future of Technology",
-  tagline: "Engineering the future of technology, with craft.",
+  title: "Umbrelabs — Software and websites, built with craft",
+  tagline: "Software and websites, built with craft.",
   description:
-    "Umbrelabs is a multi-disciplinary technology studio. We partner with ambitious organisations to design, build, and evolve resilient digital systems — uniting deep software engineering, considered design, and clear strategy.",
+    "Umbrelabs is a technology studio in Ghana. We design and build web platforms, company websites and products of our own, including UmbyHomes, Hostella and Procobiz.",
   locale: "en_US",
   email: "contact@umbrelabs.com",
   phone: "+233 243 528 501",

@@ -51,7 +51,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "umbyhomes",
     title: "UmbyHomes",
-    category: "Technical Engineering",
+    category: "Our product",
     tagline: "Fill every bed. Get paid by MoMo.",
     summary:
       "Our own hostel management product. Bookings, MoMo and card payments, a live bed map and a booking website for every hostel, built as one simple app for student hostels and guesthouses.",
@@ -144,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "hostella",
     title: "Hostella",
-    category: "Technical Engineering",
+    category: "Web platform",
     tagline: "End-to-end hostel operations for modern campuses.",
     summary:
       "A full-stack hostel management platform that unifies room booking, fee collection, and student self-service, replacing fragmented spreadsheets and manual queues with a single, reliable system.",
@@ -237,7 +237,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "procobiz",
     title: "Procobiz",
-    category: "Process Optimisation",
+    category: "Company website",
     tagline: "A procurement partner positioned for trust at first glance.",
     summary:
       "A corporate web presence for a procurement and supply company, translating complex service lines into a clear, credible digital experience optimised for performance, responsiveness, and future growth.",
@@ -281,7 +281,7 @@ export const caseStudies: CaseStudy[] = [
     solution: {
       title: "What we built",
       body:
-        "A polished corporate site with dedicated service sections, trust indicators, and clear calls to action — built on a modular page system that Procobiz can extend without re-engineering the foundation.",
+        "A polished corporate site with dedicated service sections, trust indicators, and clear calls to action, built on a modular page system that Procobiz can extend without re-engineering the foundation.",
       bullets: [
         "Service and capability pages with clear value propositions",
         "Responsive layouts tuned for executive and mobile audiences",
@@ -324,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     seoDescription:
-      "How Umbrelabs built Procobiz — a performance-optimised corporate website for a procurement and supply company, with clear service positioning and scalable architecture.",
+      "How Umbrelabs built Procobiz, a performance-optimised corporate website for a procurement and supply company, with clear service positioning and scalable architecture.",
   },
 
 ]

@@ -1,12 +1,10 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import Navigation from "@/components/navigation"
 import Footer from "@/components/footer"
 import Reveal from "@/components/reveal"
 
-const categories = ["All Work", "Technical Engineering", "Creative Design", "Process Optimisation", "Network Ops"]
 
 type Project = {
   id: string
@@ -27,7 +25,7 @@ type Project = {
 const projects: Project[] = [
   {
     id: "01",
-    category: "Technical Engineering",
+    category: "Our product",
     title: "UmbyHomes",
     desc: "Our own product: hostel management software for student hostels and guesthouses. Bed map, MoMo and card payments, and a booking website for every hostel, in one simple app.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Paystack", "MTN MoMo"],
@@ -40,64 +38,31 @@ const projects: Project[] = [
   },
   {
     id: "02",
-    category: "Technical Engineering",
+    category: "Web platform",
     title: "Hostella",
-    desc: "A hostel management system, allowing students to book rooms, pay hostel fees, and view their bookings.",
+    desc: "A hostel management platform where students book rooms, pay fees online and track their bookings.",
     tech: ["Express.js", "Tawk.to", "Next.js", "Node.js", "PostgreSQL", "Tailwind CSS", "TypeScript", "Paystack"],
-    result: "Completed",
+    result: "Live",
     from: "#1a160e",
     to: "#4a3a12",
-    wide: true,
     image: "/projects/hostella.png",
     slug: "hostella",
   },
   {
     id: "03",
-    category: "Process Optimisation",
+    category: "Company website",
     title: "Procobiz",
-    desc: "A modern corporate website for a procurement and supply company, built with a focus on clear service and capability presentation, professional brand positioning and credibility, responsive, performance-optimized UI, and Scalable architecture for future content and growth",
+    desc: "A company website for a procurement and supply firm, built to explain its services clearly and earn trust with corporate buyers.",
     tech: ["Next.js", "Tailwind CSS", "TypeScript", "Shadcn UI", "Vercel"],
-    result: "Completed",
+    result: "Live",
     from: "#0b3b38",
     to: "#0b6b63",
     image: "/projects/procobiz.png",
     slug: "procobiz",
   },
-  {
-    id: "04",
-    category: "Creative Design",
-    title: "Aether UI System",
-    desc: "A high-fidelity design language for a decentralised cloud computing interface.",
-    tech: ["Figma", "React", "Three.js"],
-    result: "9.8 experience score",
-    from: "#2a1633",
-    to: "#5b3a78",
-  },
-  {
-    id: "05",
-    category: "Technical Engineering",
-    title: "Sentinel OS",
-    desc: "A custom operating layer for industrial automation hardware, focused on secure real-time monitoring.",
-    tech: ["Rust", "WASM", "Linux"],
-    result: "Sub-1ms latency",
-    from: "#13110a",
-    to: "#3a2f12",
-  },
-  {
-    id: "06",
-    category: "Technical Engineering",
-    title: "Secured Support Mesh",
-    desc: "A multi-tiered, zero-trust technical support infrastructure for global software operations.",
-    tech: ["Zero-Trust", "AES-256"],
-    result: "100% compliance",
-    from: "#10221f",
-    to: "#27514c",
-  },
 ]
 
 export default function PortfolioPage() {
-  const [active, setActive] = useState("All Work")
-  const filtered = active === "All Work" ? projects : projects.filter((p) => p.category === active)
 
   return (
     <div className="min-h-screen flex flex-col text-on-surface overflow-x-hidden bg-background">
@@ -106,49 +71,29 @@ export default function PortfolioPage() {
       <main className="grow">
         {/* ─────────────── Hero ─────────────── */}
         <section className="relative px-5 sm:px-8 pt-40 pb-16 md:pt-48">
-          <div className="ambient-orb" style={{ width: "560px", height: "560px", top: "-160px", right: "-120px", background: "radial-gradient(circle, rgba(255,191,0,0.13), transparent 70%)" }} />
           <div className="relative max-w-[1240px] mx-auto">
             <Reveal>
-              <span className="eyebrow">Client stories</span>
+              <span className="eyebrow">Our work</span>
             </Reveal>
             <Reveal delay={80}>
               <h1 className="text-display text-on-surface mt-6 max-w-4xl" style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)" }}>
-                Engineering the{" "}
-                <span className="serif-italic text-gold">next frontier</span>.
+                Work that is{" "}
+                <span className="serif-italic text-gold">live today</span>.
               </h1>
             </Reveal>
             <Reveal delay={160}>
               <p className="text-body-lg text-on-surface-variant max-w-2xl mt-8">
-                A selection of high-performance technical solutions and creative
-                architectures delivered for global industry leaders.
+                A product of our own and the platforms and websites we have built for
+                clients. Each one is in use now.
               </p>
             </Reveal>
-          </div>
-        </section>
-
-        {/* ─────────────── Filter ─────────────── */}
-        <section className="px-5 sm:px-8 pb-12">
-          <div className="max-w-[1240px] mx-auto flex flex-wrap gap-2.5 pt-8 border-t border-outline-variant/60">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`px-4 py-2 rounded-full text-sm transition-all press-scale border ${
-                  active === cat
-                    ? "bg-on-surface text-background border-on-surface"
-                    : "border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-on-surface/40"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
           </div>
         </section>
 
         {/* ─────────────── Grid ─────────────── */}
         <section className="px-5 sm:px-8 pb-24">
           <div className="max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-            {filtered.map((p, i) => (
+            {projects.map((p, i) => (
               <Reveal key={p.id} delay={i * 70} className={p.wide ? "md:col-span-2" : ""}>
                 <Link href={p.slug ? `/portfolio/${p.slug}` : "/contact"} className="card-elegant group block overflow-hidden h-full">
                   <div
@@ -214,13 +159,12 @@ export default function PortfolioPage() {
         <section className="px-5 sm:px-8 pb-24">
           <Reveal className="max-w-[1240px] mx-auto">
             <div className="relative overflow-hidden rounded-[1.75rem] bg-inverse-surface text-inverse-on-surface px-8 py-20 md:px-16 md:py-24 text-center">
-              <div className="ambient-orb" style={{ width: "520px", height: "520px", bottom: "-280px", left: "50%", transform: "translateX(-50%)", background: "radial-gradient(circle, rgba(255,191,0,0.2), transparent 70%)" }} />
               <div className="relative">
-                <h2 className="text-h1">Ready to build your story?</h2>
+                <h2 className="text-h1">Have something you need built?</h2>
                 <p className="text-body-lg opacity-80 max-w-xl mx-auto mt-6">
-                  Let's discuss how our studio can transform your technical landscape.
+                  Tell us what you need built. We reply within one business day.
                 </p>
-                <Link href="/contact" className="inline-flex items-center gap-2 mt-10 bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-medium hover:brightness-105 transition-all press-scale">
+                <Link href="/contact" className="inline-flex items-center gap-2 mt-10 bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-medium hover:brightness-105 transition press-scale">
                   Start a conversation
                   <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
                 </Link>
