@@ -92,6 +92,7 @@ export default function Footer() {
               <nav className="flex flex-col gap-3">
                 <Link href="/services" className="text-on-surface hover:text-gold transition-colors w-fit">Services</Link>
                 <Link href="/portfolio" className="text-on-surface hover:text-gold transition-colors w-fit">Work</Link>
+                <a href="https://umbyhomes.com" target="_blank" rel="noopener noreferrer" className="text-on-surface hover:text-gold transition-colors w-fit">UmbyHomes</a>
                 <Link href="/about" className="text-on-surface hover:text-gold transition-colors w-fit">About</Link>
                 <Link href="/contact" className="text-on-surface hover:text-gold transition-colors w-fit">Contact</Link>
               </nav>

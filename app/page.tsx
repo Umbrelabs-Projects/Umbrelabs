@@ -208,6 +208,82 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ─────────────── Our product ─────────────── */}
+        <section className="px-5 sm:px-8 py-24 border-t border-outline-variant/60">
+          <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <span className="eyebrow">Our product</span>
+                <h2 className="text-h1 text-on-surface mt-4">
+                  UmbyHomes, built{" "}
+                  <span className="serif-italic text-gold">in-house</span>.
+                </h2>
+              </Reveal>
+              <Reveal delay={80}>
+                <p className="text-body-lg text-on-surface-variant mt-6 max-w-md">
+                  Hostel management software for student hostels and guesthouses. Bookings,
+                  MoMo payments and a booking website for every hostel, in one simple app.
+                </p>
+              </Reveal>
+              <Reveal delay={160}>
+                <ul className="mt-8 flex flex-col gap-3">
+                  {[
+                    "A live bed map where a taken bed can't be sold twice",
+                    "MoMo and card payments, settled straight to the owner",
+                    "Free to set up, with no monthly fee",
+                  ].map((point) => (
+                    <li key={point} className="flex items-start gap-3 text-on-surface">
+                      <span className="material-symbols-outlined text-[20px] text-gold mt-0.5">check</span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+              <Reveal delay={240}>
+                <div className="mt-10 flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://umbyhomes.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-on-surface text-background px-7 py-3.5 rounded-full font-medium hover:opacity-90 transition-all press-scale"
+                  >
+                    Visit umbyhomes.com
+                    <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
+                  </a>
+                  <Link
+                    href="/portfolio/umbyhomes"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium border border-outline-variant text-on-surface hover:border-on-surface/40 hover:bg-on-surface/5 transition-all press-scale"
+                  >
+                    How we built it
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={120} className="lg:col-span-7">
+              <a
+                href="https://umbyhomes.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-elegant group block overflow-hidden"
+              >
+                <div className="relative aspect-16/10 overflow-hidden bg-surface">
+                  <img
+                    src="/projects/umbyhomes.png"
+                    alt="UmbyHomes homepage: Fill every bed. Get paid by MoMo."
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 inline-flex items-center gap-2 text-xs sm:text-sm text-white/95 bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    Live at umbyhomes.com
+                  </span>
+                </div>
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ─────────────── Selected work ─────────────── */}
         <section className="px-5 sm:px-8 py-24 border-t border-outline-variant/60">
           <div className="max-w-[1240px] mx-auto">
