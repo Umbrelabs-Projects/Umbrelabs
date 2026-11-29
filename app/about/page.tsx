@@ -66,7 +66,8 @@ export default function AboutPage() {
               <Reveal delay={160}>
                 <p className="text-body-lg text-on-surface-variant leading-relaxed">
                   Umbrelabs is a technology company in Ghana that designs and builds
-                  software. We work with clients like Hostella and Procobiz, and we run
+                  software. Umbrelabs was founded on a simple premise: complexity is the enemy of innovation. 
+                  We've worked with clients, and we run
                   our own product, UmbyHomes, so we know what it takes to keep one live.
                 </p>
               </Reveal>
