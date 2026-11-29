@@ -7,7 +7,8 @@ import Reveal from "@/components/reveal"
 
 const details = [
   { icon: "mail", label: "Email", value: "contact@umbrelabs.com", href: "mailto:contact@umbrelabs.com" },
-  { icon: "call", label: "Phone", value: "+233 243 528 501", href: "tel:+233243528501" },
+  { icon: "call", label: "Phone", value: "055 431 7351", href: "tel:+233554317351" },
+  { icon: "call", label: "Phone", value: "024 436 1636", href: "tel:+233244361636" },
   { icon: "location_on", label: "Location", value: "Ghana · Worldwide", href: null },
 ]
 
@@ -20,7 +21,7 @@ const nextSteps = [
 ]
 
 const inputClass =
-  "w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-primary/20 transition-all"
+  "w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-primary/20 transition"
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -68,7 +69,6 @@ export default function ContactPage() {
       <main className="grow">
         {/* ─────────────── Hero ─────────────── */}
         <section className="relative px-5 sm:px-8 pt-40 pb-16 md:pt-48 border-b border-outline-variant/60">
-          <div className="ambient-orb" style={{ width: "560px", height: "560px", top: "-160px", left: "-120px", background: "radial-gradient(circle, rgba(255,191,0,0.13), transparent 70%)" }} />
           <div className="relative max-w-[1240px] mx-auto">
             <Reveal>
               <span className="eyebrow">Contact</span>
@@ -102,7 +102,7 @@ export default function ContactPage() {
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-full border border-outline-variant text-on-surface hover:bg-on-surface/5 transition-all press-scale"
+                    className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-full border border-outline-variant text-on-surface hover:bg-on-surface/5 transition press-scale"
                   >
                     Send another message
                   </button>
@@ -147,7 +147,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center justify-center gap-2 bg-on-surface text-background px-8 py-4 rounded-full font-medium hover:opacity-90 transition-all press-scale w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-2 bg-on-surface text-background px-8 py-4 rounded-full font-medium hover:opacity-90 transition press-scale w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {loading ? "Sending…" : "Send message"}
                     <span className={`material-symbols-outlined text-[18px] ${loading ? "animate-spin" : ""}`}>
@@ -177,9 +177,9 @@ export default function ContactPage() {
                         </div>
                       )
                       return d.href ? (
-                        <a key={d.label} href={d.href} className="block">{inner}</a>
+                        <a key={d.value} href={d.href} className="block">{inner}</a>
                       ) : (
-                        <div key={d.label}>{inner}</div>
+                        <div key={d.value}>{inner}</div>
                       )
                     })}
                   </div>
@@ -202,7 +202,7 @@ export default function ContactPage() {
                     <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-70 animate-ping" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                   </span>
-                  <span className="text-sm text-on-surface-variant">Currently accepting new projects for 2026</span>
+                  <span className="text-sm text-on-surface-variant">Taking on new projects</span>
                 </div>
               </div>
             </Reveal>

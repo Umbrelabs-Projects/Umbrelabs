@@ -98,14 +98,14 @@ export default function HeroSlideshow() {
           <button
             onClick={prev}
             aria-label="Previous slide"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white border border-white/30 bg-white/10 backdrop-blur-md hover:bg-white/25 transition-all press-scale"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-white border border-white/30 bg-white/10 backdrop-blur-md hover:bg-white/25 transition press-scale"
           >
             <span className="material-symbols-outlined text-[22px]">chevron_left</span>
           </button>
           <button
             onClick={next}
             aria-label="Next slide"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white border border-white/30 bg-white/10 backdrop-blur-md hover:bg-white/25 transition-all press-scale"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-white border border-white/30 bg-white/10 backdrop-blur-md hover:bg-white/25 transition press-scale"
           >
             <span className="material-symbols-outlined text-[22px]">chevron_right</span>
           </button>
@@ -120,7 +120,7 @@ export default function HeroSlideshow() {
             onClick={() => goTo(i)}
             aria-label={`Go to slide ${i + 1}`}
             aria-current={i === index}
-            className={`h-1.5 rounded-full transition-all duration-500 ${
+            className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
               i === index ? "w-7 bg-[#ffcf5c]" : "w-1.5 bg-white/50 hover:bg-white/80"
             }`}
           />

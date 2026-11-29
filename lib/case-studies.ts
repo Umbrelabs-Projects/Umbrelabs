@@ -49,9 +49,102 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "umbyhomes",
+    title: "UmbyHomes",
+    category: "Our product",
+    tagline: "Fill every bed. Get paid by MoMo.",
+    summary:
+      "Our own hostel management product. Bookings, MoMo and card payments, a live bed map and a booking website for every hostel, built as one simple app for student hostels and guesthouses.",
+    client: "Umbrelabs (in-house)",
+    year: "2026",
+    role: "Product, design & full-stack engineering",
+    status: "Live product",
+    liveUrl: "https://umbyhomes.com",
+    accentFrom: "#14161c",
+    accentTo: "#3a2f12",
+    coverImage: "/projects/umbyhomes.png",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "Motion", "Paystack", "MTN MoMo", "Playwright"],
+    metrics: [
+      { value: "5%", label: "Per online payment, nothing else" },
+      { value: "0", label: "Setup or monthly fees" },
+      { value: "1", label: "App for every bed and booking" },
+      { value: "Live", label: "umbyhomes.com" },
+    ],
+    challenge: {
+      title: "The challenge",
+      body:
+        "Hostels near Ghanaian campuses run on WhatsApp threads, MoMo statements and paper ledgers. Owners add up payments by hand, beds get promised twice, and students queue at the gate to find out what is free. Existing software was priced and designed for hotels, not for beds let by the academic year.",
+      bullets: [
+        "Bookings scattered across calls, WhatsApp and walk-ins",
+        "Deposits and instalments reconciled from MoMo statements",
+        "No live view of which beds are taken, held or free",
+        "Hotel-style software with subscriptions small hostels can't justify",
+      ],
+    },
+    approach: {
+      title: "Our approach",
+      body:
+        "We built UmbyHomes bed-first: the bed, not the room, is the unit everything hangs off. Pricing follows the same thinking. There is no subscription; the product earns a share of each online payment only when the hostel does, so a small hostel can start in an afternoon at no cost.",
+      bullets: [
+        "Data model built around beds, academic years and instalments",
+        "Payments split at source by Paystack, so we never hold an owner's money",
+        "Mobile-first everywhere, with no app store needed",
+        "Roles for owners, managers, accountants, porters and maintenance",
+      ],
+    },
+    solution: {
+      title: "What we built",
+      body:
+        "One workspace for the whole hostel: a bed map across the academic year, MoMo and card payments matched to each booking, a booking website in the hostel's own colours, resident requests with photos, and reports across one hostel or several.",
+      bullets: [
+        "Bed map where a taken bed can't be sold twice",
+        "Deposits and instalments, with unpaid holds released automatically",
+        "Each hostel's own booking website, ready on day one",
+        "Maintenance requests from residents' phones, urgent ones flagged first",
+        "SMS and WhatsApp updates, two-factor sign-in and an activity log",
+      ],
+    },
+    outcomes: {
+      title: "Outcomes",
+      body:
+        "UmbyHomes is live and onboarding hostels near campuses across Ghana. Students find a bed, see live prices and pay a deposit day or night; owners see what came in and what is still owed without adding up statements.",
+      bullets: [
+        "Hostels up and running in an afternoon, free to set up",
+        "Money settles straight to the owner's bank or MoMo account",
+        "Students book and pay without calling or queueing",
+        "A product foundation we keep shipping on every week",
+      ],
+    },
+    gallery: [
+      {
+        src: "/projects/umbyhomes.png",
+        alt: "UmbyHomes: homepage hero",
+        caption: "Homepage: fill every bed, get paid by MoMo",
+      },
+      {
+        src: "/projects/umbyhomes/umbyhomes_product.png",
+        alt: "UmbyHomes: bed map across the academic year",
+        caption: "Bed map: every bed, every resident, the whole academic year",
+      },
+      {
+        src: "/projects/umbyhomes/umbyhomes_pricing.png",
+        alt: "UmbyHomes: pricing page with earnings calculator",
+        caption: "Pricing: one share of online payments, nothing up front",
+      },
+      {
+        src: "/projects/umbyhomes/umbyhomes_mobile.png",
+        alt: "UmbyHomes: mobile homepage",
+        caption: "Built for the phone first",
+        variant: "mobile",
+      },
+    ],
+    seoDescription:
+      "UmbyHomes is Umbrelabs' own hostel management product: bed map, MoMo and card payments and a booking website for student hostels and guesthouses.",
+  },
+  {
     slug: "hostella",
     title: "Hostella",
-    category: "Technical Engineering",
+    category: "Web platform",
     tagline: "End-to-end hostel operations for modern campuses.",
     summary:
       "A full-stack hostel management platform that unifies room booking, fee collection, and student self-service, replacing fragmented spreadsheets and manual queues with a single, reliable system.",
@@ -122,14 +215,14 @@ export const caseStudies: CaseStudy[] = [
         caption: "Public-facing entry point and brand presence",
       },
       {
-        src: "/projects/hostella/admin_dashboard.png",
-        alt: "Hostella: admin dashboard",
-        caption: "Admin dashboard: occupancy, allocations, and fee overview",
+        src: "/projects/hostella/hostella_gallery.png",
+        alt: "Hostella: photo gallery of rooms and facilities",
+        caption: "Gallery: rooms and facilities students can browse before booking",
       },
       {
-        src: "/projects/hostella/student_booking.png",
-        alt: "Hostella: student booking flow",
-        caption: "Student booking flow: browse, select, and confirm",
+        src: "/projects/hostella/hostella_about.png",
+        alt: "Hostella: about page",
+        caption: "About: the hostel's story, mission and vision",
       },
       {
         src: "/projects/hostella/mobile_view.png",
@@ -144,7 +237,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "procobiz",
     title: "Procobiz",
-    category: "Process Optimisation",
+    category: "Company website",
     tagline: "A procurement partner positioned for trust at first glance.",
     summary:
       "A corporate web presence for a procurement and supply company, translating complex service lines into a clear, credible digital experience optimised for performance, responsiveness, and future growth.",
@@ -188,7 +281,7 @@ export const caseStudies: CaseStudy[] = [
     solution: {
       title: "What we built",
       body:
-        "A polished corporate site with dedicated service sections, trust indicators, and clear calls to action — built on a modular page system that Procobiz can extend without re-engineering the foundation.",
+        "A polished corporate site with dedicated service sections, trust indicators, and clear calls to action, built on a modular page system that Procobiz can extend without re-engineering the foundation.",
       bullets: [
         "Service and capability pages with clear value propositions",
         "Responsive layouts tuned for executive and mobile audiences",
@@ -231,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     seoDescription:
-      "How Umbrelabs built Procobiz — a performance-optimised corporate website for a procurement and supply company, with clear service positioning and scalable architecture.",
+      "How Umbrelabs built Procobiz, a performance-optimised corporate website for a procurement and supply company, with clear service positioning and scalable architecture.",
   },
 
 ]

@@ -44,6 +44,10 @@ function SectionBlock({
 
 export default function CaseStudyView({ study, prev, next }: Props) {
   const sections = [study.challenge, study.approach, study.solution, study.outcomes]
+  const domain = study.liveUrl ? new URL(study.liveUrl).hostname.replace(/^www\./, "") : undefined
+  // First shot leads full width; an odd one left over also goes full width so no row sits half empty
+  const gallery = study.gallery.slice(1)
+  const loneLast = gallery.length % 2 === 1
 
   return (
     <div className="min-h-screen flex flex-col text-on-surface overflow-x-hidden bg-background">
@@ -52,16 +56,6 @@ export default function CaseStudyView({ study, prev, next }: Props) {
       <main className="grow">
         {/* ─────────────── Hero ─────────────── */}
         <section className="relative px-5 sm:px-8 pt-36 pb-12 md:pt-44 border-b border-outline-variant/60">
-          <div
-            className="ambient-orb"
-            style={{
-              width: "560px",
-              height: "560px",
-              top: "-160px",
-              right: "-100px",
-              background: `radial-gradient(circle, ${study.accentTo}33, transparent 70%)`,
-            }}
-          />
           <div className="relative max-w-[1240px] mx-auto">
             <Reveal>
               <Link
@@ -69,7 +63,7 @@ export default function CaseStudyView({ study, prev, next }: Props) {
                 className="inline-flex items-center gap-2 text-sm text-on-surface-variant hover:text-gold transition-colors mb-8"
               >
                 <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-                All client stories
+                All our work
               </Link>
             </Reveal>
 
@@ -135,25 +129,16 @@ export default function CaseStudyView({ study, prev, next }: Props) {
         {/* ─────────────── Cover image ─────────────── */}
         <section className="px-5 sm:px-8 py-12 md:py-16">
           <Reveal className="max-w-[1240px] mx-auto">
-            <div
-              className="relative aspect-21/9 rounded-[1.5rem] overflow-hidden border border-outline-variant/70"
-              style={{ background: `linear-gradient(135deg, ${study.accentFrom}, ${study.accentTo})` }}
-            >
-              <div
-                className="absolute inset-0 opacity-[0.06]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-                  backgroundSize: "40px 40px",
-                }}
-              />
-              <img
-                src={study.coverImage}
-                alt={`${study.title} — project cover`}
-                className="absolute inset-0 w-full h-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-            </div>
+            <CaseStudyGalleryImage
+              src={study.coverImage}
+              alt={`${study.title} project cover`}
+              accentFrom={study.accentFrom}
+              accentTo={study.accentTo}
+              domain={domain}
+              aspect="wide"
+              bold
+              eager
+            />
           </Reveal>
         </section>
 
@@ -202,38 +187,29 @@ export default function CaseStudyView({ study, prev, next }: Props) {
         <section className="px-5 sm:px-8 py-24 bg-surface border-y border-outline-variant/60">
           <div className="max-w-[1240px] mx-auto">
             <Reveal className="max-w-2xl mb-14">
-              <span className="eyebrow">In the build</span>
-              <h2 className="text-h1 text-on-surface mt-4">Screens &amp; surfaces.</h2>
-              <p className="text-body-lg text-on-surface-variant mt-5 leading-relaxed">
-                Key views from the project.
-              </p>
+              <h2 className="text-h1 text-on-surface">Inside {study.title}.</h2>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {study.gallery.map((item, i) => {
-                const variant = item.variant ?? (i === 0 ? "wide" : "standard")
-                const spanFull = variant === "wide" || variant === "mobile"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-10">
+              {gallery.map((item, i) => {
+                const full = loneLast && i === gallery.length - 1
                 return (
-                <Reveal key={item.src} delay={i * 80} className={spanFull ? "md:col-span-2" : ""}>
-                  <figure className="group">
-                    <CaseStudyGalleryImage
-                      src={item.src}
-                      alt={item.alt}
-                      accentFrom={study.accentFrom}
-                      accentTo={study.accentTo}
-                      variant={variant}
-                    />
-                    {item.caption && (
-                      <figcaption
-                        className={`text-body-md text-on-surface-variant mt-4 ${
-                          variant === "mobile" ? "text-center" : "text-center md:text-left"
-                        }`}
-                      >
-                        {item.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                </Reveal>
+                  <Reveal key={item.src} delay={i * 80} className={full ? "md:col-span-2" : ""}>
+                    <figure className="group">
+                      <CaseStudyGalleryImage
+                        src={item.src}
+                        alt={item.alt}
+                        accentFrom={study.accentFrom}
+                        accentTo={study.accentTo}
+                        variant={item.variant === "mobile" ? "mobile" : "standard"}
+                        aspect={full ? "wide" : "standard"}
+                        domain={domain}
+                      />
+                      {item.caption && (
+                        <figcaption className="text-sm text-on-surface-variant mt-4">{item.caption}</figcaption>
+                      )}
+                    </figure>
+                  </Reveal>
                 )
               })}
             </div>
@@ -276,35 +252,24 @@ export default function CaseStudyView({ study, prev, next }: Props) {
 
             <Reveal>
               <div className="relative overflow-hidden rounded-[1.75rem] bg-inverse-surface text-inverse-on-surface px-8 py-16 md:px-14 md:py-20 text-center">
-                <div
-                  className="ambient-orb"
-                  style={{
-                    width: "480px",
-                    height: "480px",
-                    bottom: "-240px",
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    background: "radial-gradient(circle, rgba(255,191,0,0.2), transparent 70%)",
-                  }}
-                />
                 <div className="relative">
                   <h2 className="text-h1">Have a project in mind?</h2>
                   <p className="text-body-lg opacity-80 max-w-xl mx-auto mt-5">
-                    We bring the same rigour to every engagement — from discovery through launch and beyond.
+                    Tell us what you need built. We reply within one business day.
                   </p>
                   <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-medium hover:brightness-105 transition-all press-scale"
+                      className="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-8 py-4 rounded-full font-medium hover:brightness-105 transition press-scale"
                     >
                       Start a conversation
                       <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
                     </Link>
                     <Link
                       href="/portfolio"
-                      className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium border border-inverse-on-surface/25 hover:bg-inverse-on-surface/10 transition-all press-scale"
+                      className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium border border-inverse-on-surface/25 hover:bg-inverse-on-surface/10 transition press-scale"
                     >
-                      More client stories
+                      More of our work
                     </Link>
                   </div>
                 </div>

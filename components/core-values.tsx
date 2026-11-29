@@ -5,27 +5,23 @@ import WaveFlow, { type WaveItem } from "@/components/wave-flow"
 const values: WaveItem[] = [
   {
     title: "Excellence",
-    desc: "We hold every engagement to an exacting standard, striving for perfection in the details.",
+    desc: "We check our own work before you have to, and we finish what we start.",
     icon: "workspace_premium",
-    color: "#d9544d",
   },
   {
     title: "Partnership",
-    desc: "We build long-term relationships, embedding with your team and staying invested beyond launch.",
+    desc: "We work inside your team's tools and rhythms, and we stay on after launch.",
     icon: "handshake",
-    color: "#3a63f0",
   },
   {
     title: "Innovation",
-    desc: "We embrace emerging technology and creative thinking to solve complex challenges.",
+    desc: "We try new tools on our own products first, then bring what works to yours.",
     icon: "lightbulb",
-    color: "#1f9d6b",
   },
   {
     title: "Integrity",
-    desc: "We operate with honesty and transparency in everything we build and every decision we make.",
+    desc: "Clear estimates, honest progress reports, and no surprises on the invoice.",
     icon: "balance",
-    color: "#14a3b8",
   },
 ]
 

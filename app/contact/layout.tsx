@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact · Umbrelabs",
     description:
-      "Let's start a conversation — tell Umbrelabs what you're building.",
+      "Tell Umbrelabs what you're building. We reply within one business day.",
     url: absoluteUrl("/contact"),
   },
 }

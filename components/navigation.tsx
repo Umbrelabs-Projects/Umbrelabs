@@ -27,7 +27,7 @@ export default function Navigation() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 inset-x-0 z-50 transition duration-500 ${
         scrolled ? "glass-nav border-b border-outline-variant/60" : "border-b border-transparent"
       }`}
     >
@@ -61,7 +61,7 @@ export default function Navigation() {
               >
                 {link.label}
                 <span
-                  className={`absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-gold transition-all duration-300 ${
+                  className={`absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-gold transition-[width] duration-200 ${
                     active ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -74,7 +74,7 @@ export default function Navigation() {
         <div className="flex items-center gap-3">
           <button
             onClick={toggleTheme}
-            className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-on-surface/5 transition-all press-scale"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-on-surface/5 transition press-scale"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >
             <span className="material-symbols-outlined text-[20px]">
@@ -84,7 +84,7 @@ export default function Navigation() {
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center gap-2 bg-on-surface text-background px-5 py-2.5 rounded-full text-[0.9rem] font-medium hover:opacity-90 transition-all press-scale"
+            className="hidden sm:inline-flex items-center gap-2 bg-on-surface text-background px-5 py-2.5 rounded-full text-[0.9rem] font-medium hover:opacity-90 transition press-scale"
           >
             Start a project
             <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
@@ -96,9 +96,9 @@ export default function Navigation() {
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
-            <span className={`block h-px w-6 bg-on-surface transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-[5px]" : ""}`} />
-            <span className={`block h-px w-6 bg-on-surface transition-all duration-300 ${mobileOpen ? "opacity-0" : ""}`} />
-            <span className={`block h-px w-6 bg-on-surface transition-all duration-300 ${mobileOpen ? "-rotate-45 translate-y-[-5px]" : ""}`} />
+            <span className={`block h-px w-6 bg-on-surface transition duration-300 ${mobileOpen ? "rotate-45 translate-y-[5px]" : ""}`} />
+            <span className={`block h-px w-6 bg-on-surface transition duration-300 ${mobileOpen ? "opacity-0" : ""}`} />
+            <span className={`block h-px w-6 bg-on-surface transition duration-300 ${mobileOpen ? "-rotate-45 translate-y-[-5px]" : ""}`} />
           </button>
         </div>
       </div>

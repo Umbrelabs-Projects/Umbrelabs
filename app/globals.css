@@ -340,12 +340,14 @@
     border: 1px solid var(--m3-outline-variant);
     border-radius: var(--radius-xl);
     box-shadow: 0 1px 2px rgba(26, 22, 14, 0.04);
-    transition: transform 0.5s var(--ease-out-soft), border-color 0.4s ease, box-shadow 0.4s ease;
+    transition: transform 0.22s var(--ease-out-soft), border-color 0.2s ease, box-shadow 0.22s ease;
   }
-  .card-elegant:hover {
-    transform: translateY(-5px);
-    border-color: color-mix(in srgb, var(--m3-primary) 45%, var(--m3-outline-variant));
-    box-shadow: 0 20px 48px rgba(26, 22, 14, 0.12);
+  @media (hover: hover) and (pointer: fine) {
+    .card-elegant:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--m3-primary) 45%, var(--m3-outline-variant));
+      box-shadow: 0 14px 32px rgba(26, 22, 14, 0.10);
+    }
   }
 
   .glass-nav {
@@ -375,20 +377,12 @@
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.45s var(--ease-out-soft);
+    transition: transform 0.22s var(--ease-out-soft);
   }
   .link-underline:hover::after {
     transform: scaleX(1);
   }
 
-  /* Soft ambient glow (very subtle) */
-  .ambient-orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(90px);
-    pointer-events: none;
-    opacity: 0.55;
-  }
 
   .press-scale {
     transition: transform 0.2s var(--ease-out-soft), filter 0.2s ease, background-color 0.2s ease, color 0.2s ease;
@@ -412,9 +406,12 @@
 @layer utilities {
   .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft);
-    will-change: opacity, transform;
+    transform: translateY(12px);
+    transition: opacity 0.6s var(--ease-out-soft), transform 0.6s var(--ease-out-soft);
+  }
+  /* Below the first screen: no entrance, the content is simply there */
+  .reveal-static {
+    transition: none;
   }
   .reveal.is-visible {
     opacity: 1;
@@ -423,21 +420,6 @@
 }
 
 /* ─── Animations ─── */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: none; }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
-}
-
 @keyframes kenburns {
   from { transform: scale(1.02); }
   to   { transform: scale(1.11); }
@@ -449,17 +431,6 @@
   }
 }
 
-/* ─── Core Values: floating icon nodes (works on SVG groups + HTML) ─── */
-@keyframes cv-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-7px); }
-}
-
-.cv-float {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cv-float 5.5s ease-in-out infinite;
-}
 
 /* ─── Accessibility: reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
@@ -468,7 +439,8 @@
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    /* gentler, not none: colour and opacity still change, nothing moves */
+    transition-property: color, background-color, border-color, opacity !important;
     scroll-behavior: auto !important;
   }
   .reveal {
