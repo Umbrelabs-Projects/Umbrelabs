@@ -44,6 +44,10 @@ function SectionBlock({
 
 export default function CaseStudyView({ study, prev, next }: Props) {
   const sections = [study.challenge, study.approach, study.solution, study.outcomes]
+  const domain = study.liveUrl ? new URL(study.liveUrl).hostname.replace(/^www\./, "") : undefined
+  // First shot leads full width; an odd one left over also goes full width so no row sits half empty
+  const gallery = study.gallery.slice(1)
+  const loneLast = gallery.length % 2 === 1
 
   return (
     <div className="min-h-screen flex flex-col text-on-surface overflow-x-hidden bg-background">
@@ -125,25 +129,16 @@ export default function CaseStudyView({ study, prev, next }: Props) {
         {/* ─────────────── Cover image ─────────────── */}
         <section className="px-5 sm:px-8 py-12 md:py-16">
           <Reveal className="max-w-[1240px] mx-auto">
-            <div
-              className="relative aspect-21/9 rounded-[1.5rem] overflow-hidden border border-outline-variant/70"
-              style={{ background: `linear-gradient(135deg, ${study.accentFrom}, ${study.accentTo})` }}
-            >
-              <div
-                className="absolute inset-0 opacity-[0.06]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-                  backgroundSize: "40px 40px",
-                }}
-              />
-              <img
-                src={study.coverImage}
-                alt={`${study.title} — project cover`}
-                className="absolute inset-0 w-full h-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-            </div>
+            <CaseStudyGalleryImage
+              src={study.coverImage}
+              alt={`${study.title} project cover`}
+              accentFrom={study.accentFrom}
+              accentTo={study.accentTo}
+              domain={domain}
+              aspect="wide"
+              bold
+              eager
+            />
           </Reveal>
         </section>
 
@@ -192,38 +187,29 @@ export default function CaseStudyView({ study, prev, next }: Props) {
         <section className="px-5 sm:px-8 py-24 bg-surface border-y border-outline-variant/60">
           <div className="max-w-[1240px] mx-auto">
             <Reveal className="max-w-2xl mb-14">
-              <span className="eyebrow">In the build</span>
-              <h2 className="text-h1 text-on-surface mt-4">Screens &amp; surfaces.</h2>
-              <p className="text-body-lg text-on-surface-variant mt-5 leading-relaxed">
-                Key views from the project.
-              </p>
+              <h2 className="text-h1 text-on-surface">Inside {study.title}.</h2>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {study.gallery.map((item, i) => {
-                const variant = item.variant ?? (i === 0 ? "wide" : "standard")
-                const spanFull = variant === "wide" || variant === "mobile"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-10">
+              {gallery.map((item, i) => {
+                const full = loneLast && i === gallery.length - 1
                 return (
-                <Reveal key={item.src} delay={i * 80} className={spanFull ? "md:col-span-2" : ""}>
-                  <figure className="group">
-                    <CaseStudyGalleryImage
-                      src={item.src}
-                      alt={item.alt}
-                      accentFrom={study.accentFrom}
-                      accentTo={study.accentTo}
-                      variant={variant}
-                    />
-                    {item.caption && (
-                      <figcaption
-                        className={`text-body-md text-on-surface-variant mt-4 ${
-                          variant === "mobile" ? "text-center" : "text-center md:text-left"
-                        }`}
-                      >
-                        {item.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                </Reveal>
+                  <Reveal key={item.src} delay={i * 80} className={full ? "md:col-span-2" : ""}>
+                    <figure className="group">
+                      <CaseStudyGalleryImage
+                        src={item.src}
+                        alt={item.alt}
+                        accentFrom={study.accentFrom}
+                        accentTo={study.accentTo}
+                        variant={item.variant === "mobile" ? "mobile" : "standard"}
+                        aspect={full ? "wide" : "standard"}
+                        domain={domain}
+                      />
+                      {item.caption && (
+                        <figcaption className="text-sm text-on-surface-variant mt-4">{item.caption}</figcaption>
+                      )}
+                    </figure>
+                  </Reveal>
                 )
               })}
             </div>

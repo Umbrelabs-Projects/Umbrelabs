@@ -12,7 +12,7 @@ export const siteConfig = {
     "Umbrelabs is a technology studio in Ghana. We design and build web platforms, company websites and products of our own, including UmbyHomes, Hostella and Procobiz.",
   locale: "en_US",
   email: "contact@umbrelabs.com",
-  phone: "+233 243 528 501",
+  phone: "+233 55 431 7351",
   country: "GH",
   logo: "/logos/umbrelabs-high-resolution-logo-transparent.png",
   keywords: [

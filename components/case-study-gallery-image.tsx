@@ -10,90 +10,74 @@ type Props = {
   accentFrom: string
   accentTo: string
   variant?: Variant
+  /** Domain shown in the browser frame's address pill, e.g. "umbyhomes.com" */
+  domain?: string
+  /** Full-strength accent gradient behind the frame (used for the cover) */
+  bold?: boolean
+  /** Stage shape; defaults from the variant */
+  aspect?: "wide" | "standard"
+  eager?: boolean
 }
 
-/** Renders a case-study screenshot, or a labelled placeholder when the file is missing. */
+/** A screenshot presented in a browser window (or a phone for "mobile") on a tinted stage. */
 export default function CaseStudyGalleryImage({
   src,
   alt,
   accentFrom,
   accentTo,
   variant = "standard",
+  domain,
+  bold = false,
+  aspect,
+  eager = false,
 }: Props) {
   const [failed, setFailed] = useState(false)
-  const showPlaceholder = failed
-  const filename = src.split("/").pop() ?? src
+  const shape = aspect ?? (variant === "wide" ? "wide" : "standard")
 
-  const gridBg = (
-    <div
-      className="absolute inset-0 opacity-[0.07]"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-        backgroundSize: "32px 32px",
-      }}
-    />
-  )
+  const stageBg = bold
+    ? `linear-gradient(135deg, ${accentFrom}, ${accentTo})`
+    : `radial-gradient(90% 85% at 50% 0%, ${accentTo}38, transparent 70%), var(--m3-surface-container)`
 
-  if (variant === "mobile") {
-    return (
-      <div className="relative flex justify-center items-center">
-        {!showPlaceholder ? (
-          <div className="relative w-[min(100%,320px)] rounded-[1.75rem] overflow-hidden border border-outline-variant/70 shadow-[0_18px_40px_rgba(0,0,0,0.22)] bg-surface">
-            <img
-              src={src}
-              alt={alt}
-              loading="lazy"
-              className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.01]"
-              onError={() => setFailed(true)}
-            />
-          </div>
-        ) : (
-          <div
-            className="w-[min(100%,320px)] min-h-[420px] rounded-[1.75rem] border border-outline-variant/70 bg-surface-container flex flex-col items-center justify-center gap-3 p-8 text-center"
-            style={{ background: `linear-gradient(135deg, ${accentFrom}20, ${accentTo}20)` }}
-          >
-            <span
-              className="material-symbols-outlined text-on-surface-variant/60"
-              style={{ fontSize: 48, fontVariationSettings: "'wght' 200" }}
-            >
-              smartphone
-            </span>
-            <p className="text-sm text-on-surface-variant font-medium">Screenshot placeholder</p>
-            <p className="text-xs text-on-surface-variant/70 font-mono max-w-full truncate">{filename}</p>
-          </div>
-        )}
-      </div>
+  const img = (className: string) =>
+    failed ? null : (
+      <img
+        src={src}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        className={className}
+        onError={() => setFailed(true)}
+      />
     )
-  }
-
-  const aspectClass = variant === "wide" ? "aspect-21/9" : "aspect-16/10"
 
   return (
     <div
-      className={`relative overflow-hidden rounded-[1.25rem] border border-outline-variant/70 ${aspectClass}`}
-      style={{ background: `linear-gradient(135deg, ${accentFrom}, ${accentTo})` }}
+      className={`relative overflow-hidden rounded-[1.5rem] border border-outline-variant/60 ${
+        shape === "wide" ? "aspect-video sm:aspect-21/9" : "aspect-video sm:aspect-16/10"
+      }`}
+      style={{ background: stageBg }}
     >
-      {gridBg}
-
-      {!showPlaceholder ? (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-          onError={() => setFailed(true)}
-        />
+      {variant === "mobile" ? (
+        <div className="absolute top-[8%] left-1/2 -translate-x-1/2 h-[125%] aspect-[9/19.5] rounded-[2.4rem] bg-[#14110a] p-[7px] shadow-[0_30px_70px_-20px_rgba(20,17,10,0.55)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+          {/* status-bar strip keeps the notch off the screenshot's own header */}
+          <div className="relative h-full w-full overflow-hidden rounded-[1.95rem] bg-white pt-[30px]">
+            {img("block w-full h-auto")}
+            <span className="absolute top-2 left-1/2 -translate-x-1/2 h-[18px] w-[30%] rounded-full bg-[#14110a]" />
+          </div>
+        </div>
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
-          <span
-            className="material-symbols-outlined text-white/40"
-            style={{ fontSize: 48, fontVariationSettings: "'wght' 200" }}
-          >
-            image
-          </span>
-          <p className="text-sm text-white/70 font-medium">Screenshot placeholder</p>
-          <p className="text-xs text-white/50 font-mono max-w-full truncate">{filename}</p>
+        <div className="absolute inset-x-[6%] top-[9%] sm:inset-x-[8%] rounded-t-xl rounded-b-md overflow-hidden bg-surface-container-lowest border border-black/5 shadow-[0_30px_70px_-24px_rgba(20,17,10,0.5)] transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+          <div className="flex items-center gap-1.5 h-7 sm:h-8 px-3 bg-surface-container-low border-b border-outline-variant/60">
+            <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-outline-variant" />
+            <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-outline-variant" />
+            <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-outline-variant" />
+            {domain && (
+              <span className="mx-auto -translate-x-4 max-w-[60%] truncate rounded-full bg-surface-container px-3 py-0.5 text-[10px] sm:text-[11px] text-on-surface-variant">
+                {domain}
+              </span>
+            )}
+          </div>
+          {img("block w-full h-auto")}
+          {failed && <div className="aspect-16/10 bg-surface-container" />}
         </div>
       )}
     </div>

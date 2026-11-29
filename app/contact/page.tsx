@@ -7,7 +7,8 @@ import Reveal from "@/components/reveal"
 
 const details = [
   { icon: "mail", label: "Email", value: "contact@umbrelabs.com", href: "mailto:contact@umbrelabs.com" },
-  { icon: "call", label: "Phone", value: "+233 243 528 501", href: "tel:+233243528501" },
+  { icon: "call", label: "Phone", value: "055 431 7351", href: "tel:+233554317351" },
+  { icon: "call", label: "Phone", value: "024 436 1636", href: "tel:+233244361636" },
   { icon: "location_on", label: "Location", value: "Ghana · Worldwide", href: null },
 ]
 
@@ -176,9 +177,9 @@ export default function ContactPage() {
                         </div>
                       )
                       return d.href ? (
-                        <a key={d.label} href={d.href} className="block">{inner}</a>
+                        <a key={d.value} href={d.href} className="block">{inner}</a>
                       ) : (
-                        <div key={d.label}>{inner}</div>
+                        <div key={d.value}>{inner}</div>
                       )
                     })}
                   </div>
