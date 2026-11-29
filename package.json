@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "next": "^16.2.9",
-    "nodemailer": "^9.0.1",
+    "nodemailer": "^10.6.1",
     "react": "^19",
     "react-dom": "^19"
   },
